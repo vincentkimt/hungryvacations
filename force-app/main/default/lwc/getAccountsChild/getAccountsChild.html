@@ -1,0 +1,20 @@
+<template>
+
+    <template  for:each={accountrec} for:item="acc">
+    <div key={acc.id} class="slds-grid slds-wrap">
+        
+        <lightning-card  variant="Narrow"  title={acc.Name} icon-name="standard:account">
+            
+            <div class="slds-var-p-horizontal_small">
+                Industry : {acc.Industry}<br/>
+                Rating : {acc.Rating}<br/>
+                Website : {acc.Website}<br/>
+                Revenue : {acc.AnnualRevenue}
+            </div>
+        </lightning-card>
+    
+
+        
+    </div>
+</template>
+</template>

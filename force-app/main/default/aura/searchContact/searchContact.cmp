@@ -1,0 +1,71 @@
+<aura:component controller="searchContactController" implements="flexipage:availableForAllPageTypes" access="global">   
+       
+    <!-- CREATE ATTRIBUTE/VARIABLE-->
+    <aura:attribute name="searchResult" type="List" description="use for store and display account list return from server"/>
+    <aura:attribute name="searchKeyword" type="String" description="use for store user search input"/>
+    <aura:attribute name="Message" type="boolean" default="false" description="use for display no record found message"/>
+    <aura:attribute name="TotalNumberOfRecord" type="integer" default="0" description="use for display Number of records"/>
+    
+    <!-- SHOW LOADING SPINNER--> 
+    <lightning:spinner variant="brand" size="large" aura:id="Id_spinner" class="slds-hide" />
+    
+    <div class="slds-m-around_medium">
+       <!-- SEARCH INPUT AND SEARCH BUTTON--> 
+        <lightning:layout>
+            <lightning:layoutItem size="3" padding="around-small">
+                <lightning:input value="{!v.searchKeyword}"
+                                 required="true"
+                                 placeholder="search Contact.."
+                                 aura:id="searchField"
+                                 label="Contact Name"/>
+            </lightning:layoutItem>
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:button onclick="{!c.Search}"
+                                  variant="brand"
+                                  label="Search"
+                                  iconName="utility:search"/> 
+            </lightning:layoutItem>
+        </lightning:layout>
+       
+        <!-- TOTAL RECORDS BADGES--> 
+        <div class="slds-m-around_x-small">
+            <lightning:badge label="{!v.TotalNumberOfRecord}" />
+        </div>
+        
+        <!-- ERROR MESSAGE IF NOT RECORDS FOUND--> 
+        <aura:if isTrue="{!v.Message}">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_error" role="alert">
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">No Records Found...</h2>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+       
+        <!-- TABLE CONTENT--> 
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+            
+            <tbody> 
+                <!--### display all records of searchResult attribute by aura:iteration ###-->
+                <aura:iteration items="{!v.searchResult}" var="con" indexVar="count">
+                   
+                    <lightning:card variant="Narrow" title="{!con.FirstName}" 
+                        iconName="standard:contact">
+              
+            <aura:set attribute="footer">
+                                <lightning:button name="details" value="{!con.Id}" label="Details" onclick="{!c.goToRecord}" />
+            </aura:set>
+            <p class="slds-p-horizontal_small">
+                {!con.Email}
+            </p>
+            <p class="slds-p-horizontal_small">
+                {!con.FirstName}&nbsp;{!con.LastName} 
+            </p>
+        </lightning:card>
+                </aura:iteration>
+            </tbody>
+        </table>
+    </div>
+	
+</aura:component>

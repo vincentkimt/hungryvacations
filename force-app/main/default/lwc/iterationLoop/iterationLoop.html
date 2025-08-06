@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="iteration">
+       <div style="font-Weight:bold;"> iteration with for loop</div>
+       <div> <template for:each={cityList} for:item="city">
+            <p key={city}>{city}</p>
+
+        </template>
+    </div>
+        <div style="font-Weight:bold;">iteration with Iterator</div>
+        <div>
+            <template iterator:it={cityList}>
+                <p key={it.value}>{it.value}</p>
+                {it.first}
+                {it.last}
+            </template>
+        </div>
+    </lightning-card>
+    
+</template>

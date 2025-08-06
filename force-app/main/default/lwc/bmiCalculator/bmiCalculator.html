@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title={cardTitle}>
+        <lightning-input type="Number" step="0.01" label="Weight in Kilograms" onchange={weightChange}></lightning-input>
+        <lightning-input type="Number" step="1" label="Height in mtrs" onchange={heightChange}></lightning-input>
+    <lightning-button label="Get BMI" onclick={calculateBMI}></lightning-button>
+    <p>
+        your BMI is: {bmiValue}
+    </p>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,6 @@
+<template>
+    <lightning-input type="checkbox" label="show" onchange={showDivHandler}></lightning-input>
+    <template if:true={displayDiv}>
+   <div>I am here visible on condition</div> 
+</template>
+</template>
